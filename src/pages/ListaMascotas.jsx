@@ -1,11 +1,27 @@
-// TÚ: página que lista las mascotas (GET /mascotas/), con filtros y paginación.
-// Usa las funciones de src/api/mascotas.js y pasa los datos a MascotaCard y FiltroBar.
+import { useEffect, useState } from 'react';
+import { listarMascotas } from '../api/mascotas';
 
 function ListaMascotas() {
+  const [mascotas, setMascotas] = useState([]);
+  const [cargando, setCargando] = useState(true);
+
+  useEffect(() => {
+    listarMascotas()
+      .then(data => {
+        console.log(data); // <-- esto lo vas a ver en la consola del navegador
+        setMascotas(data.results);
+      })
+      .finally(() => setCargando(false));
+  }, []);
+
+  if (cargando) return <p>Cargando...</p>;
+
   return (
     <div>
       <h1>Mascotas</h1>
-      {/* TODO */}
+      {mascotas.map(m => (
+        <p key={m.id}>{m.nombre}</p>
+      ))}
     </div>
   );
 }
