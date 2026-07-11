@@ -1,13 +1,11 @@
 import api from './api';
 
-// TÚ: implementa acá todas las funciones que hablan con la API (listar, ver, crear, editar, eliminar, comentar, choices)
-
-export function listarMascotas(filtros) {
-  // TODO: GET /mascotas/
+export function listarMascotas(filtros = {}) {
+  return api.get('/mascotas/', { params: filtros }).then(res => res.data);
 }
 
 export function verMascota(id) {
-  // TODO: GET /mascotas/{id}/
+  return api.get(`/mascotas/${id}/`).then(res => res.data);
 }
 
 export function crearMascota(formData) {
@@ -27,5 +25,5 @@ export function comentarMascota(id, autor, contenido) {
 }
 
 export function obtenerChoices() {
-  // TODO: GET /choices/
+  return api.get('/choices/').then(res => res.data);
 }
