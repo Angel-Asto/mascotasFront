@@ -1,5 +1,3 @@
-// COMPAÑERA: filtros de búsqueda (estado, tipo_animal, search).
-// Debe llamar onFiltrar({estado, tipo_animal, search}) cuando cambien.
 import { useState } from 'react';
 
 function FiltroBar({ onFiltrar }) {
@@ -25,8 +23,8 @@ function FiltroBar({ onFiltrar }) {
       <select value={estado} onChange={e => setEstado(e.target.value)}>
         <option value="">Todos los estados</option>
         <option value="perdida">Perdida</option>
-        <option value="adopcion">En adopción</option>
-        <option value="adoptada">Adoptada</option>
+        <option value="encontrada">Encontrada</option>
+        <option value="en_adopcion">En adopción</option>
       </select>
       <select value={tipoAnimal} onChange={e => setTipoAnimal(e.target.value)}>
         <option value="">Todos los tipos</option>

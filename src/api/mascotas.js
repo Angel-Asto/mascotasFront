@@ -17,11 +17,11 @@ export function actualizarMascota(id, formData) {
 }
 
 export function eliminarMascota(id) {
-  // TODO: DELETE /mascotas/{id}/
+  return api.delete(`/mascotas/${id}/`);
 }
 
 export function comentarMascota(id, autor, contenido) {
-  // TODO: POST /mascotas/{id}/comentar/
+  return api.post(`/mascotas/${id}/comentar/`, { autor, contenido }).then(res => res.data);
 }
 
 export function obtenerChoices() {
